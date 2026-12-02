@@ -11,5 +11,9 @@
   },
   "dependencies": {
     "astro": "^5.1.0"
+  },
+  "overrides": {
+    "@babel/code-frame": "7.26.2",
+    "@babel/helper-globals": "7.25.9"
   }
 }
