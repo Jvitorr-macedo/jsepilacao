@@ -1,0 +1,188 @@
+---
+import { GALERIA, CLINICA } from '../data/clinica';
+---
+
+<section class="secao" id="resultados">
+  <div class="container">
+    <div class="cabecalho-secao">
+      <span class="etiqueta">Portfólio & Cuidado Real</span>
+      <h2 class="titulo-secao">Rotina Clínica & Protocolos em Ação</h2>
+      <p class="subtitulo-secao">
+        Acompanhe nossos procedimentos faciais, corporais e de epilação realizados com
+        atenção aos mínimos detalhes. Siga também{' '}
+        <a href={CLINICA.instagramUrl} target="_blank" rel="noopener noreferrer" class="link-ig">
+          {CLINICA.instagram}
+        </a>.
+      </p>
+    </div>
+
+    <div class="galeria-grid">
+      {GALERIA.map((foto, idx) => (
+        <button
+          type="button"
+          class="galeria-item"
+          data-src={foto.imagem}
+          data-titulo={foto.titulo}
+          data-categoria={foto.categoria}
+          aria-label={`Ampliar imagem: ${foto.titulo}`}
+        >
+          <img src={foto.imagem} alt={foto.titulo} loading="lazy" />
+          <div class="galeria-legenda">
+            <span>{foto.categoria}</span>
+            <strong>{foto.titulo}</strong>
+          </div>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-fechar" id="lightboxFechar" aria-label="Fechar">
+      ×
+    </button>
+    <div class="lightbox-conteudo">
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxLegenda"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .link-ig {
+    color: var(--champagne);
+    font-weight: 600;
+    border-bottom: 1px solid var(--champagne);
+  }
+
+  .galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.35rem;
+  }
+
+  .galeria-item {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    aspect-ratio: 4 / 4;
+    text-align: left;
+    display: block;
+  }
+
+  .galeria-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .galeria-item:hover img {
+    transform: scale(1.05);
+  }
+
+  .galeria-legenda {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(44, 36, 30, 0.85) 0%, transparent 55%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.35rem;
+    color: var(--alabastro);
+  }
+
+  .galeria-legenda span {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #E7CCA0;
+  }
+
+  .galeria-legenda strong {
+    font-family: var(--fonte-titulo);
+    font-size: 1.3rem;
+    font-weight: 500;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 20, 17, 0.92);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .lightbox.aberto {
+    display: flex;
+  }
+
+  .lightbox-fechar {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    color: var(--alabastro);
+    font-size: 2.5rem;
+    line-height: 1;
+  }
+
+  .lightbox-conteudo {
+    max-width: 760px;
+    text-align: center;
+    color: var(--alabastro);
+  }
+
+  .lightbox-conteudo img {
+    max-height: 75vh;
+    margin: 0 auto 1rem;
+    border-radius: 12px;
+  }
+
+  @media (max-width: 820px) {
+    .galeria-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .galeria-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg') as HTMLImageElement | null;
+  const lightboxLegenda = document.getElementById('lightboxLegenda');
+  const fechar = document.getElementById('lightboxFechar');
+
+  document.querySelectorAll('.galeria-item').forEach((item) => {
+    item.addEventListener('click', () => {
+      const src = item.getAttribute('data-src') || '';
+      const titulo = item.getAttribute('data-titulo') || '';
+      const cat = item.getAttribute('data-categoria') || '';
+      if (lightboxImg) {
+        lightboxImg.src = src;
+        lightboxImg.alt = titulo;
+      }
+      if (lightboxLegenda) {
+        lightboxLegenda.textContent = `${cat} — ${titulo}`;
+      }
+      lightbox?.classList.add('aberto');
+      lightbox?.setAttribute('aria-hidden', 'false');
+    });
+  });
+
+  const fecharModal = () => {
+    lightbox?.classList.remove('aberto');
+    lightbox?.setAttribute('aria-hidden', 'true');
+  };
+
+  fechar?.addEventListener('click', fecharModal);
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) fecharModal();
+  });
+</script>

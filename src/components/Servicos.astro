@@ -1,0 +1,236 @@
+---
+import { PROTOCOLOS, linkWhatsApp } from '../data/clinica';
+---
+
+<section class="secao secao-areia" id="protocolos">
+  <div class="container">
+    <div class="cabecalho-secao">
+      <span class="etiqueta">Menu de Tratamentos</span>
+      <h2 class="titulo-secao">Protocolos Clínicos & Estéticos</h2>
+      <p class="subtitulo-secao">
+        Selecione uma especialidade abaixo para explorar nossos tratamentos faciais,
+        corporais e de epilação.
+      </p>
+    </div>
+
+    <div class="filtros" role="tablist" aria-label="Filtrar protocolos">
+      <button type="button" class="filtro-btn ativo" data-filtro="todos">Todos</button>
+      <button type="button" class="filtro-btn" data-filtro="facial">Estética Facial</button>
+      <button type="button" class="filtro-btn" data-filtro="epilacao">Epilação & Olhar</button>
+      <button type="button" class="filtro-btn" data-filtro="corporal">Corporal & Terapias</button>
+    </div>
+
+    <div class="protocolos-grid" id="protocolosGrid">
+      {PROTOCOLOS.map((item) => {
+        const msg = `Olá, Jaqueline! Gostaria de informações e horários para o protocolo: ${item.nome}.`;
+        return (
+          <article class="card-protocolo" data-categoria={item.categoria}>
+            <div class="card-img-wrap">
+              <img src={item.imagem} alt={item.nome} loading="lazy" />
+              <span class="card-badge">{item.categoriaLabel}</span>
+            </div>
+            <div class="card-corpo">
+              <div class="card-topo">
+                <h3>{item.nome}</h3>
+                <span class="duracao">{item.duracao}</span>
+              </div>
+              <p>{item.descricao}</p>
+              <ul class="beneficios">
+                {item.beneficios.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+              <a
+                href={linkWhatsApp(msg)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="card-link"
+              >
+                Agendar este protocolo →
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 3rem;
+  }
+
+  .filtro-btn {
+    padding: 0.65rem 1.4rem;
+    border-radius: 999px;
+    border: 1px solid var(--borda);
+    background: var(--alabastro);
+    color: var(--marrom-suave);
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: var(--transicao);
+  }
+
+  .filtro-btn:hover,
+  .filtro-btn.ativo {
+    background: var(--marrom);
+    color: var(--alabastro);
+    border-color: var(--marrom);
+  }
+
+  .protocolos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+    gap: 1.75rem;
+  }
+
+  .card-protocolo {
+    background: var(--alabastro);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transicao);
+  }
+
+  .card-protocolo:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra);
+  }
+
+  .card-protocolo.oculto {
+    display: none;
+  }
+
+  .card-img-wrap {
+    position: relative;
+    height: 205px;
+    overflow: hidden;
+  }
+
+  .card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .card-protocolo:hover .card-img-wrap img {
+    transform: scale(1.04);
+  }
+
+  .card-badge {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    background: rgba(250, 248, 245, 0.92);
+    color: var(--marrom);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+  }
+
+  .card-corpo {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .card-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .card-topo h3 {
+    font-family: var(--fonte-titulo);
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--marrom);
+  }
+
+  .duracao {
+    font-size: 0.72rem;
+    color: var(--taupe);
+    white-space: nowrap;
+    padding-top: 0.25rem;
+  }
+
+  .card-corpo p {
+    font-size: 0.88rem;
+    color: var(--marrom-suave);
+    margin-bottom: 1rem;
+    line-height: 1.65;
+  }
+
+  .beneficios {
+    list-style: none;
+    margin-bottom: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .beneficios li {
+    font-size: 0.8rem;
+    color: var(--marrom-suave);
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .beneficios li::before {
+    content: '•';
+    color: var(--champagne);
+    position: absolute;
+    left: 0;
+  }
+
+  .card-link {
+    margin-top: auto;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--champagne);
+    transition: var(--transicao);
+  }
+
+  .card-link:hover {
+    color: var(--marrom);
+  }
+</style>
+
+<script>
+  const botoes = document.querySelectorAll('.filtro-btn');
+  const cards = document.querySelectorAll('.card-protocolo');
+
+  botoes.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      botoes.forEach((b) => b.classList.remove('ativo'));
+      btn.classList.add('ativo');
+      const filtro = btn.getAttribute('data-filtro');
+
+      cards.forEach((card) => {
+        const cat = card.getAttribute('data-categoria');
+        if (filtro === 'todos' || cat === filtro) {
+          card.classList.remove('oculto');
+        } else {
+          card.classList.add('oculto');
+        }
+      });
+    });
+  });
+</script>

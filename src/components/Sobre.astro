@@ -1,0 +1,152 @@
+---
+import { CLINICA } from '../data/clinica';
+---
+
+<section class="secao" id="sobre">
+  <div class="container sobre-grid">
+    <div class="sobre-imagem-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80"
+        alt="Atendimento facial personalizado por Jaqueline Sabino"
+        class="sobre-imagem"
+        loading="lazy"
+      />
+      <div class="sobre-selo">
+        <span class="selo-mono">{CLINICA.monograma}</span>
+        <div>
+          <strong>Atendimento Individual</strong>
+          <small>Protocolos sob medida em {CLINICA.cidade}</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="sobre-texto">
+      <span class="etiqueta">A Especialista</span>
+      <h2 class="titulo-secao">Ciência estética aplicada com delicadeza e propósito</h2>
+      <p>
+        Na <strong>{CLINICA.nome} {CLINICA.subtitulo}</strong>, cada atendimento começa com uma
+        escuta atenta e avaliação minuciosa das necessidades reais da sua pele e do seu corpo.
+      </p>
+      <p>
+        Unimos ativos dermocosméticos de alta performance, recursos eletroterápicos modernos —
+        como radiofrequência, microagulhamento com Dermapen e alta frequência — a técnicas manuais
+        e epilação de precisão, sempre priorizando conforto, segurança e resultados naturais.
+      </p>
+
+      <div class="pilares">
+        <div class="pilar">
+          <strong>Avaliação Individualizada</strong>
+          <span>Protocolos planejados conforme o seu biotipo cutâneo e objetivo.</span>
+        </div>
+        <div class="pilar">
+          <strong>Biossegurança Rigorosa</strong>
+          <span>Materiais descartáveis, esterilização certificada e ambiente acolhedor.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sobre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .sobre-imagem-wrap {
+    position: relative;
+  }
+
+  .sobre-imagem {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: var(--sombra);
+  }
+
+  .sobre-selo {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.2rem;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 1.1rem 1.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    box-shadow: var(--sombra);
+  }
+
+  .selo-mono {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--areia);
+    color: var(--champagne);
+    font-family: var(--fonte-titulo);
+    font-style: italic;
+    font-size: 1.3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sobre-selo strong {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--marrom);
+  }
+
+  .sobre-selo small {
+    font-size: 0.76rem;
+    color: var(--taupe);
+  }
+
+  .sobre-texto p {
+    color: var(--marrom-suave);
+    margin-bottom: 1.2rem;
+    line-height: 1.8;
+  }
+
+  .pilares {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-top: 2rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--borda);
+  }
+
+  .pilar strong {
+    display: block;
+    font-family: var(--fonte-titulo);
+    font-size: 1.25rem;
+    color: var(--marrom);
+    margin-bottom: 0.3rem;
+  }
+
+  .pilar span {
+    font-size: 0.86rem;
+    color: var(--marrom-suave);
+  }
+
+  @media (max-width: 900px) {
+    .sobre-grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .sobre-selo {
+      right: 1rem;
+      bottom: -1rem;
+    }
+
+    .pilares {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

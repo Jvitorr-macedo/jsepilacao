@@ -1,0 +1,212 @@
+---
+import { PROTOCOLOS, CLINICA } from '../data/clinica';
+---
+
+<section class="secao" id="agendamento">
+  <div class="container agendamento-grid">
+    <div class="agendamento-info">
+      <span class="etiqueta">Reserve seu Horário</span>
+      <h2 class="titulo-secao">Pré-Agendamento Online</h2>
+      <p>
+        Preencha seus dados ao lado para preparar sua mensagem de atendimento. Você será
+        direcionada diretamente para o WhatsApp oficial da <strong>{CLINICA.nome}</strong> ({CLINICA.whatsappFormatado}).
+      </p>
+
+      <div class="contato-direto">
+        <div>
+          <small>WhatsApp Oficial</small>
+          <strong>{CLINICA.whatsappFormatado}</strong>
+        </div>
+        <div>
+          <small>Instagram</small>
+          <strong>{CLINICA.instagram}</strong>
+        </div>
+        <div>
+          <small>Atendimento</small>
+          <strong>{CLINICA.cidade} • Hora marcada</strong>
+        </div>
+      </div>
+    </div>
+
+    <form class="form-agendamento" id="formAgendamento" data-whatsapp={CLINICA.whatsappNumero}>
+      <div class="campo">
+        <label for="nomeCliente">Seu Nome</label>
+        <input type="text" id="nomeCliente" name="nome" required placeholder="Ex.: Maria Clara" />
+      </div>
+
+      <div class="campo">
+        <label for="protocoloSelect">Protocolo Desejado</label>
+        <select id="protocoloSelect" name="protocolo" required>
+          <option value="Avaliação Estética Personalizada">Avaliação Estética Personalizada</option>
+          {PROTOCOLOS.map((p) => (
+            <option value={p.nome}>{p.nome}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="campo-duplo">
+        <div class="campo">
+          <label for="dataPreferida">Data de Preferência</label>
+          <input type="date" id="dataPreferida" name="data" />
+        </div>
+        <div class="campo">
+          <label for="turnoPreferido">Turno</label>
+          <select id="turnoPreferido" name="turno">
+            <option value="Manhã">Manhã</option>
+            <option value="Tarde">Tarde</option>
+            <option value="A combinar">A combinar</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="observacoes">Observações (opcional)</label>
+        <textarea
+          id="observacoes"
+          name="observacoes"
+          rows="3"
+          placeholder="Conte brevemente o que você busca melhorar..."
+        ></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primario btn-full">
+        Continuar no WhatsApp ({CLINICA.whatsappFormatado})
+      </button>
+    </form>
+  </div>
+</section>
+
+<style>
+  .agendamento-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  .agendamento-info p {
+    color: var(--marrom-suave);
+    margin-bottom: 2rem;
+    line-height: 1.75;
+  }
+
+  .contato-direto {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    padding: 1.6rem;
+    background: var(--areia);
+    border-radius: 16px;
+    border: 1px solid var(--borda);
+  }
+
+  .contato-direto small {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--taupe);
+  }
+
+  .contato-direto strong {
+    font-size: 1rem;
+    color: var(--marrom);
+  }
+
+  .form-agendamento {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    padding: 2.25rem;
+    box-shadow: var(--sombra);
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .campo-duplo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--marrom);
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.82rem 1rem;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    background: var(--alabastro);
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--marrom);
+    outline: none;
+    transition: var(--transicao);
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--champagne);
+    background: var(--branco);
+  }
+
+  .btn-full {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 900px) {
+    .agendamento-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .campo-duplo {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('formAgendamento') as HTMLFormElement | null;
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const numero = form.getAttribute('data-whatsapp') || '5583988975012';
+    const nome = (document.getElementById('nomeCliente') as HTMLInputElement).value.trim();
+    const protocolo = (document.getElementById('protocoloSelect') as HTMLSelectElement).value;
+    const data = (document.getElementById('dataPreferida') as HTMLInputElement).value;
+    const turno = (document.getElementById('turnoPreferido') as HTMLSelectElement).value;
+    const obs = (document.getElementById('observacoes') as HTMLTextAreaElement).value.trim();
+
+    const dataFormatada = data ? data.split('-').reverse().join('/') : 'A combinar';
+    let texto = `Olá, Jaqueline! Gostaria de solicitar um agendamento:
+
+`;
+    texto += `• *Nome:* ${nome}
+`;
+    texto += `• *Protocolo:* ${protocolo}
+`;
+    texto += `• *Data preferida:* ${dataFormatada}
+`;
+    texto += `• *Turno:* ${turno}`;
+    if (obs) texto += `
+• *Observações:* ${obs}`;
+
+    window.open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, '_blank');
+  });
+</script>

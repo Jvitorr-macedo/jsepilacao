@@ -1,0 +1,97 @@
+---
+import { CLINICA, linkWhatsApp } from '../data/clinica';
+
+const ano = new Date().getFullYear();
+const whatsappRodape = linkWhatsApp('Olá, Jaqueline! Vim pelo site e gostaria de mais informações.');
+---
+
+<footer class="rodape">
+  <div class="container rodape-inner">
+    <div class="rodape-marca">
+      <span class="monograma-rodape">{CLINICA.monograma}</span>
+      <div>
+        <strong>{CLINICA.nome}</strong>
+        <p>{CLINICA.subtitulo} • {CLINICA.cidade}</p>
+      </div>
+    </div>
+
+    <div class="rodape-links">
+      <a href={whatsappRodape} target="_blank" rel="noopener noreferrer">
+        WhatsApp: {CLINICA.whatsappFormatado}
+      </a>
+      <a href={CLINICA.instagramUrl} target="_blank" rel="noopener noreferrer">
+        Instagram: {CLINICA.instagram}
+      </a>
+    </div>
+  </div>
+
+  <div class="container rodape-base">
+    <small>© {ano} {CLINICA.nome} {CLINICA.subtitulo}. Todos os direitos reservados.</small>
+  </div>
+</footer>
+
+<style>
+  .rodape {
+    background: var(--marrom);
+    color: rgba(250, 248, 245, 0.85);
+    padding: 3.5rem 0 2rem;
+  }
+
+  .rodape-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(250, 248, 245, 0.14);
+  }
+
+  .rodape-marca {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .monograma-rodape {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid var(--champagne);
+    color: var(--champagne);
+    font-family: var(--fonte-titulo);
+    font-style: italic;
+    font-size: 1.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .rodape-marca strong {
+    font-family: var(--fonte-titulo);
+    font-size: 1.4rem;
+    color: var(--alabastro);
+  }
+
+  .rodape-marca p {
+    font-size: 0.82rem;
+    color: rgba(250, 248, 245, 0.68);
+  }
+
+  .rodape-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    font-size: 0.88rem;
+  }
+
+  .rodape-links a:hover {
+    color: var(--champagne);
+  }
+
+  .rodape-base {
+    padding-top: 1.5rem;
+    text-align: center;
+    color: rgba(250, 248, 245, 0.55);
+  }
+</style>

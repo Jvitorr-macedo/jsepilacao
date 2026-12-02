@@ -1,0 +1,75 @@
+---
+import { DEPOIMENTOS } from '../data/clinica';
+---
+
+<section class="secao secao-areia" id="depoimentos">
+  <div class="container">
+    <div class="cabecalho-secao">
+      <span class="etiqueta">Experiência das Clientes</span>
+      <h2 class="titulo-secao">Confiança construída em cada sessão</h2>
+    </div>
+
+    <div class="depoimentos-grid">
+      {DEPOIMENTOS.map((dep) => (
+        <blockquote class="depoimento-card">
+          <div class="estrelas" aria-label="Avaliação 5 estrelas">★★★★★</div>
+          <p>“{dep.texto}”</p>
+          <footer>
+            <strong>{dep.nome}</strong>
+            <span>{dep.procedimento}</span>
+          </footer>
+        </blockquote>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .depoimentos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+
+  .depoimento-card {
+    background: var(--alabastro);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .estrelas {
+    color: var(--champagne);
+    letter-spacing: 0.15em;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .depoimento-card p {
+    font-size: 0.95rem;
+    color: var(--marrom-suave);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+
+  .depoimento-card footer strong {
+    display: block;
+    font-family: var(--fonte-titulo);
+    font-size: 1.2rem;
+    color: var(--marrom);
+  }
+
+  .depoimento-card footer span {
+    font-size: 0.78rem;
+    color: var(--taupe);
+  }
+
+  @media (max-width: 900px) {
+    .depoimentos-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
