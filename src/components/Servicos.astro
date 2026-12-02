@@ -61,17 +61,17 @@ import { PROTOCOLOS, linkWhatsApp } from '../data/clinica';
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.6rem;
-    margin-bottom: 2rem;
+    gap: 0.75rem;
+    margin-bottom: 3rem;
   }
 
   .filtro-btn {
-    padding: 0.5rem 1.15rem;
+    padding: 0.65rem 1.4rem;
     border-radius: 999px;
     border: 1px solid var(--borda);
     background: var(--alabastro);
     color: var(--marrom-suave);
-    font-size: 0.76rem;
+    font-size: 0.82rem;
     font-weight: 500;
     transition: var(--transicao);
   }
@@ -85,14 +85,14 @@ import { PROTOCOLOS, linkWhatsApp } from '../data/clinica';
 
   .protocolos-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+    gap: 1.75rem;
   }
 
   .card-protocolo {
     background: var(--alabastro);
     border: 1px solid var(--borda);
-    border-radius: 14px;
+    border-radius: 16px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -100,7 +100,7 @@ import { PROTOCOLOS, linkWhatsApp } from '../data/clinica';
   }
 
   .card-protocolo:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
     box-shadow: var(--sombra);
   }
 
@@ -110,7 +110,7 @@ import { PROTOCOLOS, linkWhatsApp } from '../data/clinica';
 
   .card-img-wrap {
     position: relative;
-    height: 165px;
+    height: 205px;
     overflow: hidden;
   }
 
@@ -127,20 +127,20 @@ import { PROTOCOLOS, linkWhatsApp } from '../data/clinica';
 
   .card-badge {
     position: absolute;
-    top: 0.65rem;
-    left: 0.65rem;
+    top: 0.85rem;
+    left: 0.85rem;
     background: rgba(250, 248, 245, 0.92);
     color: var(--marrom);
-    font-size: 0.64rem;
+    font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    padding: 0.28rem 0.65rem;
+    padding: 0.35rem 0.75rem;
     border-radius: 999px;
   }
 
   .card-corpo {
-    padding: 1.15rem;
+    padding: 1.5rem;
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -150,44 +150,44 @@ import { PROTOCOLOS, linkWhatsApp } from '../data/clinica';
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 0.5rem;
-    margin-bottom: 0.5rem;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
   }
 
   .card-topo h3 {
     font-family: var(--fonte-titulo);
-    font-size: 1.25rem;
+    font-size: 1.4rem;
     font-weight: 600;
-    line-height: 1.18;
+    line-height: 1.2;
     color: var(--marrom);
   }
 
   .duracao {
-    font-size: 0.68rem;
+    font-size: 0.72rem;
     color: var(--taupe);
     white-space: nowrap;
-    padding-top: 0.2rem;
+    padding-top: 0.25rem;
   }
 
   .card-corpo p {
-    font-size: 0.83rem;
+    font-size: 0.9rem;
     color: var(--marrom-suave);
-    margin-bottom: 0.75rem;
-    line-height: 1.55;
+    margin-bottom: 1rem;
+    line-height: 1.65;
   }
 
   .beneficios {
     list-style: none;
-    margin-bottom: 1rem;
+    margin-bottom: 1.35rem;
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.35rem;
   }
 
   .beneficios li {
-    font-size: 0.76rem;
+    font-size: 0.82rem;
     color: var(--marrom-suave);
-    padding-left: 0.85rem;
+    padding-left: 1rem;
     position: relative;
   }
 
@@ -200,7 +200,8 @@ import { PROTOCOLOS, linkWhatsApp } from '../data/clinica';
 
   .card-link {
     margin-top: auto;
-    font-size: 0.74rem;
+    padding-top: 0.35rem;
+    font-size: 0.82rem;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
